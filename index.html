@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counter App</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+</head>
+<body class="flex flex-col  justify-center items-center h-screen bg-gray">
+<div class="bg-green-200 text-black text-xl font-semibold px-6 py-3 rounded-lg hover:bg-white transition duration-300 cursor-pointer">
+  Increment and Decrement
+</div>
+
+  <div class="flex items-center space-x-6 text-3xl bg-white p-6 rounded shadow">
+    <!-- Minus Button -->
+    <button id="decrease" class=" boder-r-2 text-red-600 hover:scale-110 transition-transform">
+      <i class="fas fa-minus"></i>
+    </button>
+
+    <!-- Counter Display -->
+    <div id="counter" class="font-bold text-gray-800">0</div>
+
+    <!-- Plus Button -->
+    <button id="increase" class=" boder-l-2 text-green-600 hover:scale-110 transition-transform">
+      <i class="fas fa-plus"></i>
+    </button>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    let count = 0;
+    const counter = document.getElementById("counter");
+    const increaseBtn = document.getElementById("increase");
+    const decreaseBtn = document.getElementById("decrease");
+
+    increaseBtn.addEventListener("click", () => {
+      count++;
+      counter.textContent = count;
+    });
+
+    decreaseBtn.addEventListener("click", () => {
+        if(count>0){
+      count--;
+      counter.textContent = count;
+      };
+    
+    });
+  </script>
+
+</body>
+</html>
